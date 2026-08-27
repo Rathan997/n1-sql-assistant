@@ -41,6 +41,19 @@ interface Message {
 
 const COLORS = ["#3b82f6", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6", "#ec4899"];
 
+const highlightSQL = (sql: string) => {
+  const keywords = [
+    "SELECT", "FROM", "WHERE", "JOIN", "LEFT JOIN", "RIGHT JOIN", "INNER JOIN",
+    "ON", "GROUP BY", "ORDER BY", "AND", "OR", "LIMIT", "AS", "IN", "COUNT", "SUM", "AVG", "MIN", "MAX"
+  ];
+  let highlighted = sql;
+  keywords.forEach(keyword => {
+    const regex = new RegExp(`\\b${keyword}\\b`, 'g');
+    highlighted = highlighted.replace(regex, `<span class="text-indigo-400 font-semibold">${keyword}</span>`);
+  });
+  return <code dangerouslySetInnerHTML={{ __html: highlighted }} />;
+};
+
 export default function App() {
   const [prompt, setPrompt] = useState("");
   const [messages, setMessages] = useState<Message[]>([
@@ -305,8 +318,8 @@ export default function App() {
                           {copiedIndex === index ? "Copied" : "Copy"}
                         </button>
                       </div>
-                      <pre className="p-3 text-xs text-blue-300 overflow-x-auto whitespace-pre-wrap font-mono">
-                        {msg.sql}
+                      <pre className="p-3 text-xs text-slate-200 overflow-x-auto whitespace-pre-wrap font-mono">
+                        {highlightSQL(msg.sql)}
                       </pre>
                     </div>
 
